@@ -1,0 +1,40 @@
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+public class MainActivity extends Activity {
+
+    private final String correctPin = "1234";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        EditText pin = new EditText(this);
+        pin.setHint("Enter 4-digit PIN");
+        pin.setInputType(2);
+
+        Button unlock = new Button(this);
+        unlock.setText("Unlock");
+
+        android.widget.LinearLayout layout =
+            new android.widget.LinearLayout(this);
+        layout.setOrientation(1);
+        layout.addView(pin);
+        layout.addView(unlock);
+        setContentView(layout);
+
+        unlock.setOnClickListener(v -> {
+            if (pin.getText().toString().equals(correctPin)) {
+                Toast.makeText(this, "Unlocked!",
+                    Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "Wrong PIN!",
+                    Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}
